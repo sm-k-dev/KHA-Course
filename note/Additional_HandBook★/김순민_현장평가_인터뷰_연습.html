@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김순민 · 현장평가 인터뷰 연습</title>
+<style>
+:root{color-scheme:light;--ink:#16293a;--muted:#4d6172;--accent:#145246;--paper:#fff;--line:#cddbd5;--tint:#e9f5ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f4;color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+header,main{max-width:52rem;margin:auto;padding:1.25rem}
+header{padding-top:2rem;padding-bottom:.2rem}
+h1,h2,p{margin:0 0 .65rem}h1{font-size:clamp(1.65rem,5vw,2.45rem);line-height:1.22}h2{font-size:clamp(1.25rem,4vw,1.75rem);line-height:1.42}h2:focus{outline:none}
+.meta,.note{color:var(--muted)}.meta,.count{font-size:.92rem;font-weight:700}.count{color:var(--accent)}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+nav{margin:.45rem 0 1rem}
+button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:.6rem;font:inherit;font-weight:650;min-height:44px;padding:.35rem .8rem;cursor:pointer}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.51;cursor:default}
+button.primary,button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+nav button{min-width:44px}.card{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,1.7rem)}
+.timer{display:block;font-size:1.5rem;font-weight:750;font-variant-numeric:tabular-nums;min-width:4.1rem}
+details{background:var(--tint);border-radius:.65rem;padding:.55rem .85rem;margin:.75rem 0}
+details p{margin:.45rem 0}summary{font-weight:700;cursor:pointer;padding:.12rem 0}
+label{display:block;font-weight:700;margin-top:.7rem}textarea{display:block;width:100%;min-height:7rem;resize:vertical;font:inherit;padding:.6rem .75rem;border:1px solid #819990;border-radius:.55rem;color:var(--ink)}
+.checks{border:1px solid var(--line);border-radius:.65rem;margin:1rem 0;padding:.15rem .75rem .65rem;min-width:0}
+.checks label{display:flex;align-items:baseline;gap:.4rem;margin-top:.3rem;font-weight:500}
+fieldset legend{font-weight:700}input[type=checkbox]{accent-color:var(--accent)}
+:focus-visible{outline:3px solid #19876e;outline-offset:3px}
+.foot{justify-content:space-between;margin-top:1rem}#save,#time-note{font-size:.88rem;margin:.4rem 0 0}
+</style>
+</head>
+<body>
+<header>
+<p class="meta">KDT 5차 · 12월 8일 현장평가 · 1팀 CRM</p>
+<h1>김순민 인터뷰 연습</h1>
+<p>질문을 보고 1분 동안 말해 보세요. 답한 뒤 힌트와 꼬리 질문을 열고, 보완할 점을 적으세요.</p>
+</header>
+<main>
+<p id="progress" class="count" aria-live="polite"></p>
+<nav id="questions" aria-label="문항 선택"></nav>
+<section class="card" aria-labelledby="question">
+<h2 id="question" tabindex="-1"></h2>
+<div class="row">
+<span class="timer" id="clock" role="timer" aria-label="남은 시간">01:00</span>
+<button class="primary" id="start" type="button">1분 시작</button>
+<button id="reset" type="button">시간 초기화</button>
+</div>
+<p class="note" id="time-note" role="status"></p>
+<details id="tip"><summary>내 답변 힌트 보기</summary><p id="cue"></p><p id="pattern"></p></details>
+<details id="follow"><summary>꼬리 질문 보기</summary><p id="follow-text"></p></details>
+<label for="answer">내 답변 메모</label>
+<textarea id="answer" placeholder="기억할 핵심만 내 말로 적어 보세요."></textarea>
+<fieldset class="checks">
+<legend>답변 점검</legend>
+<div id="criteria"></div>
+<label><input id="practiced" type="checkbox"> 이 질문을 소리 내어 연습했어요</label>
+</fieldset>
+<label for="feedback">보완할 점 또는 짝의 피드백</label>
+<textarea id="feedback" placeholder="예: 오류가 났던 조건을 한 문장 더 설명하기"></textarea>
+<p class="note" id="save" role="status"></p>
+<div class="row foot">
+<button id="prev" type="button">이전 질문</button>
+<button id="next" type="button" class="primary">다음 질문</button>
+</div>
+</section>
+<div class="row foot">
+<button id="download" type="button">연습 기록 내려받기 (.txt)</button>
+</div>
+<p class="note">함께 연습할 때는 질문하는 사람과 답하는 사람을 바꿔 가며 진행하세요. 각 답변 뒤에 잘 전달된 점과 보완할 점을 하나씩 알려 주세요.</p>
+<noscript>연습 화면을 사용하려면 JavaScript가 켜진 브라우저에서 이 파일을 열어 주세요.</noscript>
+</main>
+<script id="content" type="application/json">{"name": "김순민", "questions": [{"prompt": "팀 프로젝트에서 가장 어려웠던 점은 무엇이었나요?", "pattern": "제가 맡은 [기능]에서 [문제]가 어려웠습니다. [제가 한 조치]를 했고, [확인한 결과]를 봤습니다.", "checks": ["어려웠던 상황이 구체적이다", "내가 한 조치와 결과를 말했다"], "cue": "고객 목록 출력 문제를 떠올려 보세요. 연습지에는 DB에 6명이 있는데 화면에는 1명만 표시됐고, 목록을 반복해 표시하도록 수정한 뒤 같은 매장에서 6명을 확인했다고 나옵니다.", "follow": "고객이 한 명만 보일 때 DB 문제인지 화면 문제인지 어떻게 구분했나요?"}, {"prompt": "참여하지 않는 팀원은 없었나요?", "pattern": "[팀원 또는 역할]이 [작업]을 맡았고, 저는 [함께 한 일]을 했습니다. 제가 참여를 확인한 근거는 [기록 또는 작업 결과]입니다.", "checks": ["팀원의 작업을 한 가지 예로 들었다", "직접 확인한 범위에서 답했다"], "cue": "팀장으로 PR을 모아 합친 경험을 떠올려 보세요. 방문·포인트나 배포 담당과 함께 확인한 실제 작업이나 PR 한 건을 골라 보세요.", "follow": "팀원 한 명이 맡은 일과 그 작업을 확인한 방법은 무엇인가요?"}, {"prompt": "주제는 어떻게 정했나요?", "pattern": "[후보]를 두고 [판단 기준]을 비교했습니다. [실제 결정 방식]으로 주제를 정했고, 제 의견은 [내가 말한 내용]이었습니다.", "checks": ["선택 기준을 한 가지 말했다", "실제 논의 과정에서 내 역할을 말했다"], "cue": "CRM에서는 고객 등록, 방문, 포인트·쿠폰 기능을 한 서비스 안에서 연결할 수 있었습니다. 실제로 검토한 후보와 회의에서 합의한 이유를 떠올려 보세요.", "follow": "그 기준으로 CRM을 고른 이유를 팀 회의 사례로 설명할 수 있나요?"}, {"prompt": "코드를 어떻게 작성했나요? AI나 바이브 코딩을 사용했나요?", "pattern": "[기능]에서 제가 맡은 코드 범위는 [범위]입니다. AI 사용 여부와 범위는 [사실]이고, [직접 확인한 방법]으로 동작을 검증했습니다.", "checks": ["직접 작성하거나 수정한 범위를 말했다", "AI 사용 여부와 검증 방법을 구체적으로 말했다"], "cue": "담당한 고객·관리자·홈 가운데 본인이 직접 손댄 기능 하나를 고르세요. 예로 고객 목록 수정 PR #4 또는 체크박스 연결 커밋 5226777이 있습니다. AI를 사용했다면 실제 용도와 확인 방법을 말해 보세요.", "follow": "그 코드에서 어떤 부분을 직접 수정했고, 정상 동작은 어떻게 확인했나요?"}, {"prompt": "코드 작성 후 어떻게 디버깅했나요?", "pattern": "[조건]에서 [문제]를 재현했습니다. [로그 또는 코드]를 확인해 [원인]을 찾았고, [수정 후 결과]를 확인했습니다.", "checks": ["문제를 재현한 조건을 말했다", "수정하고 무엇을 확인했는지 말했다"], "cue": "AI 코드 검증일지 #8의 고객 목록 반복 출력 문제는 PR #4에서 찾아볼 수 있습니다. 같은 매장 데이터와 고객 목록 화면을 어떻게 대조했는지 말해 보세요.", "follow": "같은 오류가 나면 무엇부터 확인하겠어요?"}, {"prompt": "주변 사람에게 이 과정을 추천하고 싶나요?", "pattern": "저는 [내 추천 여부]라고 생각합니다. [직접 겪은 경험] 때문입니다. 지인에게는 [현실적인 조언]도 말해 주고 싶습니다.", "checks": ["추천 여부를 내 의견으로 말했다", "이유를 실제 경험에 연결했다"], "cue": "고객 화면 구현이나 팀 PR 통합 중 수업에서 배운 것이 실제로 도움이 됐던 순간을 떠올려 본인 의견을 말해 보세요.", "follow": "어떤 사람에게 이 과정을 권하고, 시작 전에 무엇을 준비하라고 하겠어요?"}, {"prompt": "과정 만족도는 5점 만점에 몇 점인가요?", "pattern": "5점 만점에 [내 점수]입니다. [좋았던 실제 경험]이 있었고, [아쉬웠던 점 또는 개선할 점]도 있었습니다.", "checks": ["내 점수와 그 이유를 말했다", "구체적인 수업이나 실습을 예로 들었다"], "cue": "고객 목록 오류를 분석한 실습이나 팀 코드 통합처럼 본인이 직접 느낀 점을 한 가지 골라 점수의 이유로 설명해 보세요.", "follow": "점수를 매길 때 가장 영향을 준 수업이나 경험은 무엇이었나요?"}, {"prompt": "취업 준비는 어디까지 됐나요?", "pattern": "이력서는 [상태], 포트폴리오는 [상태], 입사지원은 [상태]입니다. 다음에는 [실제로 할 일]을 하겠습니다.", "checks": ["지금 상태와 다음 할 일을 구분했다", "포트폴리오에 담을 내 작업을 말했다"], "cue": "포트폴리오 소재로 고객 목록 PR #4, 체크박스 연결 커밋 5226777, 팀 시연 영상 04:10의 고객 상세 화면을 검토해 보세요. 이력서와 지원 상태는 현재 상황을 말하세요.", "follow": "면접에서 자료 하나만 보여 준다면 어느 것을 고르고 왜 고르겠어요?"}]}</script>
+<script>
+const {name, questions} = JSON.parse(document.getElementById('content').textContent);
+const byId = id => document.getElementById(id);
+const key = 'kdt5-interview-v1:' + name;
+const records = questions.map(() => ({answer:'', feedback:'', practiced:false, checks:[false,false]}));
+let canSave = true;
+try {
+  const stored = JSON.parse(localStorage.getItem(key) || '[]');
+  records.forEach((record, i) => {
+    if (stored[i]) Object.assign(record, stored[i]);
+  });
+} catch {
+  canSave = false;
+}
+let current = 0;
+let remaining = 60000;
+let deadline = 0;
+let interval;
+const nav = questions.map((item, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = index + 1;
+  button.addEventListener('click', () => show(index, true));
+  byId('questions').append(button);
+  return button;
+});
+function updateProgress() {
+  const completed = records.filter(record => record.practiced).length;
+  byId('progress').textContent = '연습 완료 ' + completed + ' / ' + questions.length;
+  nav.forEach((button, i) => {
+    button.setAttribute('aria-current', String(i === current));
+    button.setAttribute('aria-label', (i + 1) + '번 문항' + (records[i].practiced ? ', 연습 완료' : ''));
+  });
+}
+function save() {
+  if (canSave) {
+    try {
+      localStorage.setItem(key, JSON.stringify(records));
+    } catch {
+      canSave = false;
+    }
+  }
+  const message = canSave ? '이 브라우저에 저장됩니다. 다른 기기로 옮기려면 기록을 내려받으세요.' : '이 브라우저에서 자동 저장을 사용할 수 없습니다. 닫기 전에 기록을 내려받으세요.';
+  if (byId('save').textContent !== message) byId('save').textContent = message;
+}
+function renderTimer() {
+  const seconds = Math.ceil(remaining / 1000);
+  byId('clock').textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
+  byId('start').textContent = deadline ? '잠시 멈춤' : remaining === 60000 ? '1분 시작' : remaining === 0 ? '다시 시작' : '이어서 시작';
+}
+function resetTimer() {
+  clearInterval(interval);
+  deadline = 0;
+  remaining = 60000;
+  byId('time-note').textContent = '';
+  renderTimer();
+}
+function tick() {
+  remaining = Math.max(0, deadline - Date.now());
+  if (remaining === 0) {
+    clearInterval(interval);
+    deadline = 0;
+    byId('time-note').textContent = '1분이 지났습니다. 답변을 점검해 보세요.';
+  }
+  renderTimer();
+}
+byId('start').addEventListener('click', () => {
+  if (deadline) {
+    tick();
+    clearInterval(interval);
+    deadline = 0;
+  } else {
+    if (!remaining) resetTimer();
+    deadline = Date.now() + remaining;
+    interval = setInterval(tick, 100);
+  }
+  renderTimer();
+});
+byId('reset').addEventListener('click', resetTimer);
+function show(index, focus = false) {
+  current = index;
+  const item = questions[index];
+  const record = records[index];
+  resetTimer();
+  byId('question').textContent = (index + 1) + '. ' + item.prompt;
+  byId('cue').textContent = item.cue;
+  byId('pattern').textContent = item.pattern;
+  byId('follow-text').textContent = item.follow;
+  byId('tip').open = false;
+  byId('follow').open = false;
+  byId('answer').value = record.answer;
+  byId('feedback').value = record.feedback;
+  byId('practiced').checked = record.practiced;
+  byId('criteria').replaceChildren(...item.checks.map((criterion, i) => {
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = record.checks[i];
+    checkbox.addEventListener('change', () => {
+      record.checks[i] = checkbox.checked;
+      save();
+    });
+    label.append(checkbox, document.createTextNode(criterion));
+    return label;
+  }));
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === questions.length - 1;
+  updateProgress();
+  if (focus) byId('question').focus();
+}
+for (const field of ['answer','feedback']) {
+  byId(field).addEventListener('input', event => {
+    records[current][field] = event.target.value;
+    save();
+  });
+}
+byId('practiced').addEventListener('change', event => {
+  records[current].practiced = event.target.checked;
+  updateProgress();
+  save();
+});
+byId('prev').addEventListener('click', () => show(current - 1, true));
+byId('next').addEventListener('click', () => show(current + 1, true));
+byId('download').addEventListener('click', () => {
+  const sections = questions.map((item, i) => {
+    const record = records[i];
+    return [
+      (i + 1) + '. ' + item.prompt,
+      '답변 메모: ' + (record.answer || '미작성'),
+      ...item.checks.map((criterion, idx) => (record.checks[idx] ? '[✓] ' : '[ ] ') + criterion),
+      '보완할 점: ' + (record.feedback || '미작성'),
+      '소리 내어 연습: ' + (record.practiced ? '완료' : '미완료')
+    ].join('\r\n');
+  });
+  const blob = new Blob(['\uFEFF', name + ' 인터뷰 연습 기록\r\n\r\n', sections.join('\r\n\r\n')], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name + '_인터뷰_연습기록.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+show(0);
+save();
+</script>
+</body>
+</html>

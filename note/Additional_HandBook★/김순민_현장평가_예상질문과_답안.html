@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김순민 | 현장평가 예상 질문과 답안</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:#182b2a;font:1.05rem/1.75 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.2;margin:.15rem 0 .65rem}
+h2{font-size:1.12rem;line-height:1.48;margin:0 0 .65rem}
+p{margin:0}.meta,.label{color:#145348;font-weight:700;font-size:.9rem}
+.label{margin-bottom:.18rem}
+article,aside{background:#fff;border:1px solid #d4e1db;border-radius:.75rem;padding:clamp(.9rem,3vw,1.35rem);margin:1rem 0;break-inside:avoid}
+mark{background:#fff0bb;color:#453400;padding:.06rem .18rem;border-radius:.2rem}
+.tip{margin-top:.7rem;color:#3c5752;font-size:.92rem}
+a{color:#145348;text-underline-offset:.18em}
+ul{margin:0;padding-left:1.4rem}
+@media print{body{background:#fff}main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">12월 8일 KDT 현장평가 · 1팀 CRM 분석 플랫폼</p>
+<h1>김순민 예상 질문과 답안</h1>
+<p>답변을 소리 내어 읽고, <mark>노란 대괄호</mark>는 본인의 경험과 현재 상황으로 바꿔 말하세요.</p>
+</header>
+<article id="q1"><h2>1. 팀 프로젝트에서 가장 어려웠던 점은 무엇이었나요?</h2><p class="label">답변 예시</p><p>제가 맡은 고객 화면에서 목록이 한 명만 나오는 문제가 가장 기억에 남습니다. 같은 매장에 고객이 6명 있었는데 화면에는 한 명만 보였습니다. DB에 데이터가 있는 걸 먼저 확인하고, 화면에서 고객 목록을 한 행씩 표시하도록 수정했습니다. 같은 매장으로 다시 확인하니 6명이 모두 나왔습니다.</p></article>
+<article id="q2"><h2>2. 참여하지 않는 팀원은 없었나요?</h2><p class="label">답변 예시</p><p>저는 팀장으로 팀원들이 올린 코드 변경을 확인하고 합치는 일을 맡았습니다. 예를 들어 <mark>[팀원 이름이나 역할]</mark>은 <mark>[직접 확인한 기능]</mark>을 맡았고, 저는 <mark>[그 팀원과 함께 확인하거나 조정한 일]</mark>을 했습니다. 참여 정도를 물으시면 제가 직접 확인한 작업을 근거로 설명하겠습니다.</p></article>
+<article id="q3"><h2>3. 주제는 어떻게 정했나요?</h2><p class="label">답변 예시</p><p>저희는 고객 등록부터 방문 기록, 포인트와 쿠폰 사용까지 한 흐름으로 보여 줄 수 있는 CRM을 주제로 정했습니다. 정하기 전에는 <mark>[실제 후보나 논의 내용]</mark>을 두고 <mark>[실제로 따진 기준]</mark>을 봤습니다. 제 의견은 <mark>[본인이 회의에서 말한 내용]</mark>이었습니다.</p></article>
+<article id="q4"><h2>4. 코드를 어떻게 작성했나요? AI나 바이브 코딩을 사용했나요?</h2><p class="label">답변 예시</p><p>저는 고객·관리자·홈 화면을 맡았고, 예로 고객 목록이 여러 행으로 표시되도록 화면 코드를 수정했습니다. 이 작업에서는 <mark>[AI를 어떤 용도로 썼는지, 또는 쓰지 않았는지]</mark> 말씀드릴 수 있습니다. 수정 후 같은 매장 데이터로 화면을 다시 열어 고객 6명이 모두 표시되는지 확인했습니다.</p><p class="tip">AI를 쓰지 않은 작업이라면 “이 작업에는 AI를 쓰지 않았고, [실제로 참고한 자료나 확인 방법]으로 확인했습니다”라고 말하면 됩니다.</p></article>
+<article id="q5"><h2>5. 코드 작성 후 어떻게 디버깅했나요?</h2><p class="label">답변 예시</p><p>먼저 같은 매장에서 고객이 한 명만 보이는 상황을 다시 만들었습니다. DB에는 6명이 들어 있었고, 화면 코드는 목록을 반복하지 않고 예시 한 행만 보여 주고 있었습니다. 반복 표시 코드를 넣은 뒤 같은 조건으로 확인해서 6명이 모두 표시되는 걸 봤습니다. 관련 변경은 GitHub PR #4에서 보여 드릴 수 있습니다.</p></article>
+<article id="q6"><h2>6. 주변 사람에게 이 과정을 추천하고 싶나요?</h2><p class="label">답변 예시</p><p>저는 이 과정을 <mark>[추천합니다 / 조건이 맞으면 추천합니다 / 추천하기 어렵습니다]</mark>. 이유는 <mark>[직접 겪은 이유]</mark>입니다. 예를 들어 팀에서 고객 목록을 고치고 다른 팀원 코드와 합쳐 보는 과정에서 <mark>[실제로 배운 점]</mark>을 느꼈습니다.</p></article>
+<article id="q7"><h2>7. 과정 만족도는 5점 만점에 몇 점인가요?</h2><p class="label">답변 예시</p><p>제 만족도는 5점 만점에 <mark>[내 점수]</mark>점입니다. <mark>[실제로 도움이 된 수업이나 실습]</mark>이 고객 화면을 만드는 데 <mark>[어떤 도움을 줬는지]</mark>가 좋았습니다. <mark>[실제로 아쉬운 점이나 보완되면 좋을 점]</mark>도 있었습니다.</p></article>
+<article id="q8"><h2>8. 취업 준비는 어디까지 됐나요?</h2><p class="label">답변 예시</p><p>이력서는 <mark>[현재 상태]</mark>이고, 포트폴리오는 <mark>[현재 상태]</mark>입니다. 포트폴리오에 설명할 사례로는 CRM 고객 목록이 한 명만 보이던 문제를 고친 작업을 생각하고 있습니다. 입사지원은 <mark>[지원 전 / 준비 중 / 지원 중 등 실제 상태]</mark>이며, 다음으로 <mark>[실제로 할 일]</mark>을 하려고 합니다.</p></article>
+<aside><h2>필요할 때 보여 줄 자료</h2><ul><li><a href="https://github.com/sm-k-dev/team1crm/pull/4/files">고객 목록 수정 · GitHub PR #4</a></li><li><a href="https://drive.google.com/file/d/1RHLARj7jMBL8sWNyP91wo2ERjPIGUdp4/view">팀 시연 · 04:10 고객 상세</a></li><li><a href="https://drive.google.com/file/d/187xyXh1noHz4eRWA3PoXHLOn5E7jib8R/view">AI 코드 검증일지 · #8</a></li></ul></aside>
+</main>
+</body>
+</html>
